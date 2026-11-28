@@ -35,20 +35,10 @@ Choose the configuration that matches your terminal:
 export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```
 
-### 2. Windows PowerShell
+## Install the requirements variables 
 
-```powershell
-function prompt {
-    Write-Host "$env:USERNAME@$env:COMPUTERNAME" -ForegroundColor Green -NoNewline
-    Write-Host ":$PWD"
-    return "> "
-}
+```bash
+$ cp .env.example .env
 ```
+set your environment variable in the `.env` file. Like `OPENAI_API_KEY` value.
 
-### 3. Windows CMD
-
-```cmd
-prompt $P$_$G
-```
-
-**Note:** These configurations only change the terminal's appearance. They do not affect Python or Conda environments.

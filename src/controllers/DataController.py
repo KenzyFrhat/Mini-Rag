@@ -18,11 +18,12 @@ class DataController(BaseController):
             return False, ResponseSignal.FILE_SIZE_EXCEEDED.value
         return True, ResponseSignal.FILE_UPLOADE_SUCCESS.value
 
-    def generate_unique_filename(self, origin_filename:str, project_id:str):
+    def generate_unique_filepath(self, origin_filename:str, project_id:str):
 
         random_filename = self.generate_random_string()
         cleaned_filename = self.clean_filename(origin_filename=origin_filename)
         project_path_dir = ProjectController().get_project_path(project_id=project_id)
+        random_key = self.generate_random_string()
 
         new_file_path = os.path.join(
             project_path_dir, 
@@ -36,7 +37,7 @@ class DataController(BaseController):
             random_key + "_" + cleaned_filename
             )
 
-        return new_file_path
+        return new_file_path,  random_key + "_" + cleaned_filename
 
 
     def clean_filename(self, origin_filename:str):

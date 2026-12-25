@@ -4,8 +4,9 @@ from helpers.config import get_settings, Settings
 from controllers import DataController, ProjectController
 import os 
 import aiofiles 
-from models.enums import ResponseSignal
+from models import ResponseSignal
 import logging 
+
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -30,7 +31,7 @@ async def upload_data(project_id: str, file:UploadFile,
             }
         )
     
-    file_path = data_controller.generate_unique_filename(
+    file_path, file_id = data_controller.generate_unique_filepath(
         origin_filename=file.filename,
         project_id=project_id
     )
@@ -53,11 +54,16 @@ async def upload_data(project_id: str, file:UploadFile,
     return JSONResponse(
     status_code=status.HTTP_200_OK,
     content = {
-        "signal":ResponseSignal.FILE_UPLOADE_SUCCESS.value 
+        "signal":ResponseSignal.FILE_UPLOADE_SUCCESS.value , 
+        "file_id" : file_id
     }
 )
 
 
 
+@data_router.post("/process/{project_id}")
+async def process_endpoint(porject_id:str,  process_request:ProcessRequest):
+    file_id = process_request.file_id
+    return file_id
 
 
